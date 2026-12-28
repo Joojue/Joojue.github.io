@@ -18,4 +18,5 @@
 08-more.webp       more 채팅방
 09-lscan.webp      L.Scan 관리자
 10-workflow.webp   AI 워크플로우 다이어그램
+10-workflow-mobile.webp  AI 워크플로우 다이어그램 (휴대폰용)
 11-sumthing.webp   썸띵 상품 관리

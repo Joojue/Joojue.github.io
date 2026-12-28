@@ -268,15 +268,22 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) 320px;
         gap: 4px 40px;
-        align-items: start;
         margin: 0 0 48px;
+      }
+      .split.joined {
+        margin-bottom: 0;
       }
       .split-main > h4:first-child {
         margin-top: 4px;
       }
       .split-side {
+        display: flex;
+        flex-direction: column;
         min-width: 0;
         max-width: 100%;
+      }
+      .split-main > :last-child {
+        margin-bottom: 0;
       }
       .split-side > .infobox {
         margin: 0 0 12px;
@@ -491,6 +498,53 @@
         background: #fff;
         padding: 0;
       }
+      /* 옆 이미지는 본문 높이만큼만 보여 공백이 생기지 않게 한다. 누르면 전체 이미지가 열린다. */
+      @media screen {
+        .split-side > .figph.has-img {
+          position: relative;
+          flex: 1 0 320px;
+        }
+        .split-side > .figph.has-img a {
+          position: absolute;
+          inset: 0;
+        }
+        .split-side > .figph.has-img img {
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+        }
+        .split-side > .figph.has-img a::after {
+          content: "전체 화면 보기";
+          position: absolute;
+          right: 10px;
+          bottom: 10px;
+          padding: 3px 9px;
+          border-radius: 3px;
+          background: rgba(43, 47, 51, 0.82);
+          color: #fff;
+          font-size: 12px;
+        }
+      }
+      @media screen and (max-width: 980px) {
+        .split-side > .figph.has-img {
+          flex-basis: 440px;
+        }
+      }
+      .figph.has-img {
+        border-style: solid;
+        border-color: var(--line-strong);
+      }
+      .wf-narrow {
+        display: none;
+      }
+      @media screen and (max-width: 640px) {
+        .wf-wide {
+          display: none;
+        }
+        .wf-narrow {
+          display: block;
+        }
+      }
       .shot-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -501,9 +555,41 @@
         margin: 0;
         min-height: 140px;
       }
+      .shot-grid.tall {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .shot-grid figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .shot-grid figcaption {
+        margin-top: 6px;
+        font-size: 12.8px;
+        text-align: center;
+        color: var(--text-sub);
+      }
+      table.projects th:nth-child(1) {
+        width: 17%;
+      }
+      table.projects th:nth-child(2) {
+        width: 19%;
+      }
+      table.projects th:nth-child(3) {
+        width: 9%;
+      }
+      @media screen {
+        .shot-grid.tall .figph.has-img img {
+          aspect-ratio: 3 / 5;
+          object-fit: cover;
+          object-position: top;
+        }
+      }
       @media screen and (max-width: 980px) {
         .shot-grid {
           grid-template-columns: 1fr;
+        }
+        .shot-grid.tall {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
@@ -689,6 +775,14 @@
           break-inside: avoid;
           page-break-inside: avoid;
         }
+        table.projects {
+          break-inside: auto;
+          page-break-inside: auto;
+        }
+        table.projects tr {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
         h2,
         h3,
         h4 {
@@ -837,7 +931,7 @@
               </li>
               <li>
                 <span class="num">6.</span>
-                <a href="#s6">기타 프로젝트</a>
+                <a href="#s6">앞으로 하고 싶은 일</a>
               </li>
             </ol>
           </nav>
@@ -847,29 +941,28 @@
             <p class="lead">
               5인 규모 아웃소싱 회사의 1호 직원으로 입사해 14개 프로젝트에
               참여했습니다. 기술 선택과 초기 세팅부터 배포, 운영, 인수인계까지
-              풀사이클 개발을 10번 넘게 경험했고, 그중 4개는 단독으로
-              개발했습니다.
+              풀사이클 개발을 10번 넘게 경험했고, 그중 4개는 단독으로 개발했습니다.
+            </p>
+            <p>
+              예매, AI 상담, 채용, e스포츠, 건설, 커뮤니티, B2B, 제품 안전까지 서로
+              다른 분야의 서비스를 만들었습니다. 그중 유니틱스는 2년 6개월째 운영하며
+              결제와 에러 대응, 관리자 페이지를 꾸준히 개선하고 있습니다. 이렇게
+              넓게 쌓은 경험을 바탕으로, 이제 하나의 제품에 몰입해 깊이 있게
+              발전시키고 싶습니다.
             </p>
             <ul class="plain">
               <li>
                 <a href="#s3-1">유니틱스</a>: 2년 6개월째 운영 중인 골프 티켓 예매
-                플랫폼. 2025년 국내 골프 티켓 유통 점유율 1위
+                플랫폼. 2025년 국내 골프 티켓 유통 점유율 1위, 결제
+                에러율 0.01%
               </li>
               <li>
                 <a href="#s3-2">onui</a>: 4개월 동안 130개 페이지를 단독으로 개발한
                 AI 상담 플랫폼
               </li>
               <li>
-                <a href="#s3-4">PUBG PLAYERS TOUR</a>: 착수 일주일 만에 배포해 오픈
-                첫날 방문자 10만 명을 넘긴 대회 사이트
-              </li>
-              <li>
                 <a href="#s3-5">쓸모</a>: 웹과 앱으로 개발해 App Store와 Google
                 Play에 출시한 건설 업체 연결 서비스
-              </li>
-              <li>
-                <a href="#s3-7">L.Scan</a>: 2024 스마트앱어워드 생활안전분야 대상
-                수상작. 관리자 페이지와 사용자 화면 일부 담당
               </li>
             </ul>
             <p>
@@ -884,14 +977,14 @@
           <div class="grid2">
             <div class="card">
               <h3 id="s2-1">
-                <span class="sec">2.1.</span>세팅부터 운영까지 완주하는 개발
+                <span class="sec">2.1.</span>다양한 분야를 세팅부터 운영까지 경험
               </h3>
               <p>
+                분야가 바뀔 때마다 새로운 업무 규칙을 파악해 서비스로 만들었습니다.
                 <a href="#s3-4">PUBG</a>, 한국 중장년 협회,
-                <a href="#s3-5">쓸모 앱</a>, <a href="#s3-2">onui</a> 등 4개를
-                단독으로 개발했습니다(기여도 94~100%).
-                <a href="#s3-1">유니틱스</a>와 <a href="#s3-3">커넥티드456</a>은
-                초기 세팅부터 맡아 각각 1,173커밋, 728커밋을 작성했습니다.
+                <a href="#s3-5">쓸모 앱</a>, <a href="#s3-2">onui</a> 등 4개는
+                단독으로 개발했고(기여도 94~100%), <a href="#s3-1">유니틱스</a>는 초기
+                세팅부터 맡아 지금까지 운영하고 있습니다.
               </p>
             </div>
             <div class="card">
@@ -936,56 +1029,80 @@
             <span class="sec">3.1.</span>유니틱스 — 골프 티켓 예매 플랫폼
           </h3>
 
-          <div class="split">
+          <div class="split joined">
             <div class="split-main">
               <p>
                 골프 대회 일정 안내와 티켓 예매, 결제를 제공하는 서비스입니다. 주
                 사용자는 중년층이고 회원 계정은 6,591개입니다. 입사 후 처음으로 초기
-                세팅부터 맡아 2년 6개월째 운영하고 있으며, 프론트엔드 담당자 중 가장
-                많은 1,173커밋을 작성했습니다.
+                세팅부터 맡았고, 세 차례의 개발을 거쳐 2년 6개월째 운영하고 있습니다.
               </p>
               <ul class="plain">
+                <li>1차 (2024.06 ~ 2024.11): 초기 세팅, MVP, 예매·결제 플로우</li>
+                <li>2차 (2025.02 ~ 2025.09): 관리자 페이지 재정비</li>
+                <li>3차 (2026.01 ~ 2026.04): 추가 개발. 이후 운영 대응 담당</li>
+              </ul>
+
+              <h4>결제 검증 방식을 바꿔 에러율 0.01%로 감소</h4>
+              <ul class="plain">
                 <li>
-                  1차 (2024.06 ~ 2024.11, 515커밋): 초기 세팅, MVP, 예매·결제 플로우
+                  <b>문제</b>: 서버가 결제를 웹훅이 아닌 폴링 방식으로 검증하던 구조에서
+                  결제와 환불 이슈가 발생했습니다. 처음에는 프론트엔드 요청 문제로
+                  판단해 수정을 거듭했고, 그 과정에서 코드가 복잡하게 얽혔습니다.
                 </li>
                 <li>
-                  2차 (2025.02 ~ 2025.09, 289커밋): 신규 기능 확장, 관리자 페이지
-                  재정비
+                  <b>선택</b>: 서버 개발자와 논의해 웹훅 방식으로 바꿨습니다. 결제
+                  기능의 특수성을 고려해, 에러율 1% 미만으로 동작하던 기존 코드는 운영
+                  서버에 그대로 두고 develop 브랜치에서 결제 코드를 새로 작성했습니다.
                 </li>
                 <li>
-                  3차 (2026.01 ~ 2026.04, 369커밋): 추가 개발. 이후 운영 대응 담당
+                  <b>검증</b>: A/B 테스트와 교차 테스트를 거치고, 고객사와 협의한 뒤
+                  운영 서버에 배포했습니다.
+                </li>
+                <li>
+                  <b>결과</b>: 결제 에러율이 1% 미만에서 <strong>0.01%</strong>로
+                  줄었습니다. 남은 에러는 사용자의 네트워크 문제로 발생합니다.
                 </li>
               </ul>
 
-              <h4>기능을 추가할 때마다 기술 부채를 함께 정리</h4>
+              <h4>기능을 추가할 때 기술 부채도 함께 정리</h4>
               <p>
-                처음 세팅한 프로젝트라 초기 코드에 기술 부채가 남아 있었습니다.
-                리팩터링 일정을 따로 잡는 대신 기능을 추가할 때 관련 레거시를 함께
-                고쳤고, 서비스의 핵심인 결제 로직을 구조화해 불안정한 부분을
-                걷어냈습니다.
-              </p>
-              <p>
-                요구사항이 자주 바뀌는 점을 고려해 컴포넌트와 타입은 확장 가능한
-                구조로 바꿨습니다. 이후 조건이 추가되어도 기존 기능에 미치는 영향이
-                줄어 추가 개발이 수월해졌습니다.
+                입사 후 처음 세팅한 프로젝트라 초기 코드에 아쉬운 구조가 남아
+                있었습니다. 리팩터링 일정을 따로 잡는 대신 기능을 추가할 때 해당 영역의
+                레거시를 함께 정리하고, 컴포넌트와 타입을 확장 가능한 구조로 바꿔 이후
+                추가 개발이 수월해졌습니다.
               </p>
 
-              <h4>Sentry로 운영 에러를 실시간으로 파악</h4>
-              <p>
-                초기에는 운영 중 발생한 에러를 CS 접수로만 알 수 있었습니다. Sentry를
-                도입하고 Slack 알림을 연결해 에러가 발생하면 바로 알 수 있게
-                했습니다. "기능이 안 된다"는 모호한 제보를 받아도 에러가 난 API, 스택
-                트레이스, 사용자 행동 기록(replay)으로 원인을 찾을 수 있습니다.
-              </p>
+              <h4>제보에 의존하던 에러 대응 개선</h4>
+              <ul class="plain">
+                <li>
+                  <b>문제</b>: 운영 중 발생한 에러를 CS 접수로만 알 수 있었고, "기능이
+                  안 된다"는 제보만으로는 원인을 찾기 어려웠습니다.
+                </li>
+                <li>
+                  <b>선택</b>: Sentry를 도입하고 Slack 알림을 연결했습니다.
+                </li>
+                <li>
+                  <b>결과</b>: 에러가 발생하면 바로 알 수 있고, 모호한 제보도 에러가 난
+                  API와 스택 트레이스, 사용자 행동 기록(replay)으로 원인을 찾습니다.
+                </li>
+              </ul>
 
-              <h4>관리자 페이지 컨벤션 문서화</h4>
-              <p>
-                개발 시기와 담당자가 달라 관리자 목록 페이지마다 동작이 조금씩
-                달랐습니다. 상태 관리와 UI 동작 기준을 342줄 분량의
-                <code>docs/admin-state-convention.md</code>로 정리하고, 이 문서에 맞춰
-                목록 페이지를 다시 만들었습니다. 이 문서는 이후
-                <a href="#s5">관리자 페이지 생성 워크플로우</a>의 출발점이 됐습니다.
-              </p>
+              <h4>담당자마다 달랐던 관리자 페이지 통일</h4>
+              <ul class="plain">
+                <li>
+                  <b>문제</b>: 개발 시기와 담당자가 달라 관리자 목록 페이지마다 동작이
+                  조금씩 달랐습니다.
+                </li>
+                <li>
+                  <b>선택</b>: 상태 관리와 UI 동작 기준을 342줄 분량의
+                  <code>docs/admin-state-convention.md</code>로 정리하고, 이 문서에 맞춰
+                  목록 페이지를 다시 만들었습니다.
+                </li>
+                <li>
+                  <b>결과</b>: 목록 페이지의 동작이 같아졌고, 이 문서는 이후
+                  <a href="#s5">관리자 페이지 생성 워크플로우</a>의 출발점이 됐습니다.
+                </li>
+              </ul>
             </div>
             <div class="split-side">
               <div class="infobox">
@@ -996,8 +1113,8 @@
                     <div class="v">2024.06 ~ 진행 중 (2년 6개월)</div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">1,173 / 2,093 (56%)</div>
+                    <div class="k">기여도</div>
+                    <div class="v">1,173 / 2,093 커밋 (56%)</div>
                   </div>
                   <div class="ib-row">
                     <div class="k">규모</div>
@@ -1011,7 +1128,7 @@
                     <div class="k">기술 스택</div>
                     <div class="v">
                       Next.js(Pages Router), Jotai, React Hook Form + Zod,
-                      Tailwind CSS, Sentry, Firebase, Jest
+                      Tailwind CSS, Sentry, Jest
                     </div>
                   </div>
                   <div class="ib-row">
@@ -1021,7 +1138,7 @@
                     </div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">서비스 URL</div>
+                    <div class="k">서비스</div>
                     <div class="v">
                       <a
                         href="https://www.unitix.co.kr"
@@ -1048,8 +1165,19 @@
               </div>
             </div>
           </div>
+          <h4>엑셀 업로드로 초대권 일괄 발송</h4>
+          <p>
+            관리자 페이지에서 엑셀 템플릿을 내려받아 명단을 채워 올리면, 해당
+            고객들에게 초대권을 한 번에 발송하는 기능을 만들었습니다.
+          </p>
 
-          <!-- 3.2 -->
+          <h4>Pages Router를 선택한 이유</h4>
+          <p>
+            세팅 당시 새로운 기술보다 충분히 이해하고 통제할 수 있는 구조가
+            안정적이라고 판단해 Pages Router를 선택했습니다. 2년 넘게 운영한 지금도
+            같은 구조를 유지하고 있습니다.
+          </p>
+
           <h3 id="s3-2">
             <span class="sec">3.2.</span>onui — AI 기반 전문가 상담 플랫폼
           </h3>
@@ -1058,8 +1186,7 @@
             <div class="split-main">
               <p>
                 분야별 전문가와 이용자를 1:1 상담(대면·전화·화상)과 세미나로 연결하는
-                서비스입니다. 434커밋 중 432커밋을 작성해 4개월 동안 프론트엔드
-                전체를 단독으로 개발했습니다.
+                서비스입니다. 4개월 동안 프론트엔드 전체를 단독으로 개발했습니다.
               </p>
 
               <h4>LiveKit을 자체 호스팅해 화상 상담 구현</h4>
@@ -1122,21 +1249,25 @@
               </p>
 
               <h4>캐시 갱신 누락을 막는 뮤테이션 규칙</h4>
-              <p>
-                데이터를 등록하거나 수정한 뒤에도 이전 캐시가 남아 화면에 반영되지
-                않는 문제가 있었습니다. <code>useMutation</code>을
-                <code>useApiMutation</code>으로 감싸 갱신할 쿼리 키를 반드시 선언하게
-                하고, 컴포넌트에서 <code>invalidateQueries</code>를 직접 호출하지
-                못하도록 규칙을 정했습니다.
-              </p>
-              <p>
-                훅 이름(<code>useGetChatMembers</code>)과 쿼리 키(<code
-                  >['members', 'chat']</code
-                >)가 달라 생기던 혼선은 훅 이름에서 <code>use</code>만 뺀
-                <code>getChatMembers</code>를 키로 쓰는 규칙으로 정리했습니다. 두
-                규칙은 AI 규칙 파일에도 적어 AI가 작성하는 코드에도 같은 기준이
-                적용되게 했습니다.
-              </p>
+              <ul class="plain">
+                <li>
+                  <b>문제</b>: 데이터를 등록하거나 수정한 뒤에도 이전 캐시가 남아 화면에
+                  반영되지 않았습니다. 훅 이름(<code>useGetChatMembers</code>)과 쿼리
+                  키(<code>['members', 'chat']</code>)가 달라 갱신할 키를 찾기도
+                  헷갈렸습니다.
+                </li>
+                <li>
+                  <b>선택</b>: <code>useMutation</code>을 <code>useApiMutation</code>으로
+                  감싸 갱신할 쿼리 키를 반드시 선언하게 했습니다. 컴포넌트에서
+                  <code>invalidateQueries</code>를 직접 호출하지 않도록 하고, 쿼리 키는
+                  훅 이름에서 <code>use</code>만 뺀 <code>getChatMembers</code>로
+                  통일했습니다.
+                </li>
+                <li>
+                  <b>결과</b>: 갱신할 데이터를 코드에서 명확히 지정하게 됐고, 규칙을 AI
+                  규칙 파일에도 적어 AI가 작성하는 코드에도 같은 기준을 적용했습니다.
+                </li>
+              </ul>
             </div>
             <div class="split-side">
               <div class="infobox">
@@ -1147,8 +1278,8 @@
                     <div class="v">2026.05 ~ 2026.09 (4개월)</div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">432 / 434 (99%)</div>
+                    <div class="k">기여도</div>
+                    <div class="v">432 / 434 커밋 (99%)</div>
                   </div>
                   <div class="ib-row">
                     <div class="k">규모</div>
@@ -1162,11 +1293,11 @@
                     </div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">실시간 통신</div>
+                    <div class="k">실시간</div>
                     <div class="v">LiveKit 자체 호스팅, STOMP</div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">서비스 URL</div>
+                    <div class="k">서비스</div>
                     <div class="v">
                       <a href="https://onui.top/" target="_blank" rel="noopener"
                         >onui.top</a
@@ -1256,194 +1387,8 @@
             </div>
           </div>
 
-          <!-- 3.3 -->
-          <h3 id="s3-3">
-            <span class="sec">3.3.</span>커넥티드456 — 중장년 취업·교육 플랫폼
-          </h3>
-
-          <div class="split">
-            <div class="split-main">
-              <p>
-                중장년 구직자와 기업을 연결하는 채용 플랫폼입니다. 채용 공고와 매칭,
-                정보 라운지, 커뮤니티, 이벤트, 부트캠프 신청 기능과 관리자 페이지를
-                개발했습니다. 작성한 커밋 수로는 <a href="#s3-1">유니틱스</a> 다음으로
-                큰 프로젝트입니다.
-              </p>
-
-              <h4>팀원 퇴사 이후 안정화까지 담당</h4>
-              <p>
-                프론트엔드 2명으로 시작했지만 동료가 중간에 퇴사해 대부분을 혼자
-                개발했습니다. 초기 세팅과 MVP를 만들었고, 2차 개발에서 넘겨받은 이력서
-                페이지는 버그가 많아 새로 만들었습니다. 이후 서비스를 안정화하고
-                인수인계까지 마쳤습니다.
-              </p>
-
-              <h4>PC와 모바일 라우트 분리</h4>
-              <p>
-                중장년 사용자에 맞춰 PC와 모바일의 UI가 크게 달랐고, 클라이언트도
-                적응형 웹을 요청했습니다. 한 컴포넌트에서 분기하면 코드가 복잡해질
-                것으로 보고 <code>src/pages/[userAgent]/</code> 라우트에서
-                <code>PcMain</code>과 <code>MobileMain</code>을 따로 렌더링했습니다.
-                관리할 화면은 늘었지만, 조건 분기가 쌓이는 것보다 유지보수 부담이
-                적다고 판단했습니다.
-              </p>
-
-              <h4>중장년 사용자에 맞춘 글자 크기</h4>
-              <p>
-                기본 글자 크기를 16px에서 18px로 키우고, 전체 컴포넌트의 크기와 간격을
-                다시 조정했습니다.
-              </p>
-
-              <h4>공공 API 연동과 PWA</h4>
-              <p>
-                국민건강보험 API로 사용자의 자격과 경력을 확인하고, 인증 UI는 외부 위젯
-                없이 직접 구현했습니다. 앱 대신 홈 화면 추가를 쓰고 싶다는 클라이언트
-                요청에 따라 PWA를 적용했습니다. 자매 서비스인 한국 중장년 협회 사이트는
-                2025년 7월에 2주 동안 단독으로 개발해 배포했습니다.
-              </p>
-            </div>
-            <div class="split-side">
-              <div class="infobox">
-                <div class="ib-head">커넥티드456</div>
-                <div class="ib-rows">
-                  <div class="ib-row">
-                    <div class="k">참여 기간</div>
-                    <div class="v">2024.10 ~ 2025.08 (10개월)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">728 / 1,438 (50%)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">규모</div>
-                    <div class="v">TS 파일 742개 · 페이지 60개</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기술 스택</div>
-                    <div class="v">
-                      Next.js 15(Pages Router), TanStack Query, Jotai, Sentry,
-                      next-pwa, 네이버 스마트에디터
-                    </div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">아키텍처</div>
-                    <div class="v">PC·모바일 적응형 라우트 분리</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">운영 현황</div>
-                    <div class="v">유지보수 종료 및 인수인계 완료</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">서비스 URL</div>
-                    <div class="v">
-                      <a
-                        href="https://connected456.co.kr"
-                        target="_blank"
-                        rel="noopener"
-                        >connected456.co.kr</a
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="figph"
-                data-image="05-connected"
-                data-width="1920"
-                data-height="3933"
-                data-alt="커넥티드456 PC와 모바일 화면"
-              >
-                <span class="label">IMAGE 05</span>
-                <div class="desc">
-                  <b>PC·모바일 화면 비교</b><br />같은 메인을 PC와 모바일로
-                  나란히. 레이아웃이 아예 다르다는 점이 드러나야 합니다.
-                  <b>1400×800</b>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3.4 -->
-          <h3 id="s3-4">
-            <span class="sec">3.4.</span>PUBG PLAYERS TOUR — e스포츠 대회 사이트
-          </h3>
-
-          <div class="split">
-            <div class="split-main">
-              <p>
-                크래프톤이 주최한 대회의 공식 웹사이트입니다. 배틀그라운드 첫 화면
-                배너에 링크가 걸려 오픈 첫날 일일 방문자가 10만 명을 넘었습니다. 참가
-                신청, 경기·중계 일정, 랭킹, 공지사항을 제공하고, 킬 수와 KDA, 아이템
-                사용량 같은 경기 통계는 외부 API에서 받아 보여 줍니다.
-              </p>
-
-              <h4>착수 일주일 만에 MVP 배포</h4>
-              <p>
-                대회 개막 일주일 전에 개발을 시작했습니다. 개막에 필요한 기능을 먼저
-                만들어 일주일 만에 실서버에 배포하고, 랭킹과 통계, 결과, 관리자 페이지는
-                대회가 진행되는 동안 차례로 추가했습니다.
-              </p>
-
-              <h4>운영 종료 후 캐시와 모니터링 설정 개선</h4>
-              <p>
-                대회 당시에는 일정이 짧아 별도의 캐싱 전략을 세우지 못했습니다. 운영이
-                끝난 뒤 19개 페이지에 적용되는 전역 캐시 정책을 정리해 중복 API 요청을
-                막고, Sentry 샘플링 비율을 낮춰 불필요한 모니터링 비용을 줄이도록
-                설정했습니다.
-              </p>
-            </div>
-            <div class="split-side">
-              <div class="infobox">
-                <div class="ib-head">PUBG PLAYERS TOUR</div>
-                <div class="ib-rows">
-                  <div class="ib-row">
-                    <div class="k">참여 기간</div>
-                    <div class="v">2025.04 ~ 2025.07 (집중 개발 3주)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">67 / 71 (94%)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">규모</div>
-                    <div class="v">TS 파일 131개 · 페이지 19개</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기술 스택</div>
-                    <div class="v">
-                      Next.js 15, React 19, React Hook Form + Zod, Tailwind CSS
-                      4
-                    </div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">주요 트래픽</div>
-                    <div class="v">일일 방문자(DAU) 10만 이상</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">발주처</div>
-                    <div class="v">크래프톤</div>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="figph"
-                data-image="06-pubg"
-                data-width="1920"
-                data-height="4156"
-                data-alt="PUBG PLAYERS TOUR 메인과 통계"
-              >
-                <span class="label">IMAGE 06</span>
-                <div class="desc">
-                  <b>메인 + 통계 페이지</b><br />공식 영상 배너가 있는 메인과,
-                  외부 API로 받아 온 팀 통계 표를 위아래로. <b>1200×1000</b>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3.5 -->
           <h3 id="s3-5">
-            <span class="sec">3.5.</span>쓸모 — 건설 업체 연결 서비스 (웹 + 앱)
+            <span class="sec">3.3.</span>쓸모 — 건설 업체 연결 서비스 (웹 + 앱)
           </h3>
 
           <div class="split">
@@ -1454,25 +1399,43 @@
                 앱은 단독으로 개발했습니다.
               </p>
 
-              <h4>웹 중심 구조와 타입이 있는 브릿지</h4>
+              <h4>앱에서만 가능한 기능만 네이티브로 구현</h4>
               <p>
                 화면과 비즈니스 로직은 대부분 웹으로 구현하고, 네이티브는 FCM, 외부
-                앱·결제 스킴, 소셜 로그인, 위치, 안드로이드 뒤로가기처럼 앱에서만
-                가능한 기능으로 한정했습니다.
+                앱·결제 스킴, 소셜 로그인, 위치, 공유, 안드로이드 뒤로가기로
+                한정했습니다. 웹과 네이티브는 타입을 정의한 JSON을
+                <code>postMessage</code>로 주고받습니다.
               </p>
-              <p>
-                웹과 네이티브는 타입을 정의한 JSON을 <code>postMessage</code>로
-                주고받습니다. 소셜 로그인은 네이티브 SDK로 인증한 뒤
-                <code>injectJavaScript</code>로 웹 콜백에 전달하고, 푸시 토큰은 웹이
-                준비됐다는 신호를 받은 뒤에 넘깁니다.
-              </p>
+              <ul class="plain">
+                <li>
+                  <b>소셜 로그인</b>: 네이티브 SDK로 인증한 뒤, 토큰을 메시지로 보내지
+                  않고 <code>injectJavaScript</code>로 웹 콜백 URL에 전달합니다.
+                </li>
+                <li>
+                  <b>푸시</b>: 웹이 준비됐다는 신호를 받은 뒤에 네이티브가 토큰을
+                  넘깁니다.
+                </li>
+                <li>
+                  <b>위치</b>: 웹이 요청하거나 앱으로 돌아왔을 때 좌표나 권한 거부 상태를
+                  전달합니다.
+                </li>
+                <li>
+                  <b>뒤로가기</b>: 안드로이드에서는 웹뷰의 이전 화면으로 이동하고, 더
+                  돌아갈 화면이 없으면 두 번 눌러 종료합니다.
+                </li>
+              </ul>
 
               <h4>App Store·Google Play 출시와 결제 연동</h4>
               <p>
                 두 스토어의 심사를 통과해 앱을 배포했습니다. iOS 심사 기준에 맞춰
                 <code>Info.plist</code>에 위치 권한이 필요한 이유를 항목별로
-                적었습니다. 결제는 토스페이먼츠를 연동해 웹뷰 안에서 결제와 인증이
-                이어지도록 했습니다.
+                적었습니다. 결제는 토스페이먼츠를 연동했습니다.
+              </p>
+
+              <h4>다음 앱에서 다시 쓰는 템플릿으로 정리</h4>
+              <p>
+                이 앱의 브릿지 구조와 설정을 사내
+                <a href="#s4-2">React Native 템플릿</a>으로 정리했습니다.
               </p>
             </div>
             <div class="split-side">
@@ -1527,166 +1490,186 @@
             </div>
           </div>
 
-          <!-- 3.6 -->
-          <h3 id="s3-6">
-            <span class="sec">3.6.</span>more — 모임·클래스 플랫폼
+          <h3 id="s3-4">
+            <span class="sec">3.4.</span>PUBG PLAYERS TOUR — e스포츠 대회 사이트
           </h3>
 
           <div class="split">
             <div class="split-main">
               <p>
-                누구나 일일·정기 모임을 열고 참여할 수 있으며, 전문가 인증을 받은
-                호스트는 클래스를 운영할 수 있는 서비스입니다.
-              </p>
-
-              <h4>WebSocket·STOMP 기반 실시간 채팅</h4>
-              <p>
-                모임별 단체 채팅과 1:1 채팅을 개발했습니다. 위치 공유, 1/N 정산, 일정
-                변경 투표, 미디어 전송이 모두 채팅방 안에서 이뤄져 가장 신경 쓴
-                부분입니다.
+                크래프톤이 주최한 대회의 공식 웹사이트를 단독으로 개발했습니다. 대회
+                개막 일주일 전에 착수해 개막에 필요한 기능부터 만들고, 일주일 만에
+                실서버에 배포했습니다. 배틀그라운드 첫 화면 배너에 링크가 걸려 오픈 첫날
+                일일 방문자가 10만 명을 넘었습니다.
               </p>
               <p>
-                연결, 해제, 구독, 발행 로직은 <code>useSocket.ts</code> 훅 하나로
-                묶었습니다. 도배, 외부 거래 유도, 개인정보 노출은 정규식으로 검사해
-                막습니다.
-              </p>
-
-              <h4>AI가 만드는 모임 성향 질문과 매칭률</h4>
-              <p>
-                호스트가 모임을 등록하면 LLM이 소개 내용을 읽고 예산, 시간, 분위기,
-                뒤풀이 등 분야별 질문을 만듭니다. 호스트가 선호하는 답을 골라 두면,
-                참여자의 답과 비교해 매칭률을 보여 줍니다.
+                랭킹과 통계, 결과, 관리자 페이지는 대회가 진행되는 동안 차례로
+                추가했습니다. 일정이 짧아 세우지 못했던 캐싱 전략은 운영이 끝난 뒤
+                보완해, 중복 API 요청을 막고 Sentry 샘플링 비율을 낮췄습니다.
               </p>
             </div>
             <div class="split-side">
               <div class="infobox">
-                <div class="ib-head">more</div>
+                <div class="ib-head">PUBG PLAYERS TOUR</div>
                 <div class="ib-rows">
                   <div class="ib-row">
                     <div class="k">참여 기간</div>
-                    <div class="v">2026.07 ~ 2026.10</div>
+                    <div class="v">2025.04 ~ 2025.07 (집중 개발 3주)</div>
                   </div>
                   <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">153 / 267 (57%)</div>
+                    <div class="k">기여도</div>
+                    <div class="v">67 / 71 커밋 (94%)</div>
                   </div>
                   <div class="ib-row">
                     <div class="k">규모</div>
-                    <div class="v">TS 파일 272개 · 페이지 43개</div>
+                    <div class="v">TS 파일 131개 · 페이지 19개</div>
                   </div>
                   <div class="ib-row">
                     <div class="k">기술 스택</div>
                     <div class="v">
-                      Next.js 16(App Router), React 19, TanStack Query, Jotai,
-                      Zod 4
+                      Next.js 15, React 19, React Hook Form + Zod, Tailwind CSS
+                      4
                     </div>
                   </div>
-                  <div class="ib-row">
-                    <div class="k">실시간 통신</div>
-                    <div class="v">WebSocket + STOMP, SockJS</div>
-                  </div>
-                </div>
-              </div>
-              <div
-                class="figph"
-                data-image="08-more"
-                data-width="1920"
-                data-height="5142"
-                data-alt="more 채팅방 화면"
-              >
-                <span class="label">IMAGE 08</span>
-                <div class="desc">
-                  <b>채팅방 기능 화면</b><br />1/N 정산, 일정 변경 투표, 위치
-                  공유가 보이는 채팅방. 기능이 한 화면에 모여 있다는 점이 핵심.
-                  <b>600×900</b>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 3.7 -->
-          <h3 id="s3-7">
-            <span class="sec">3.7.</span>L.Scan — 제품안전 셀프체크
-          </h3>
-
-          <div class="split">
-            <div class="split-main">
-              <p>
-                롯데 유통사에서 판매하는 상품의 라벨을 촬영하면 안전인증 정보와 신고
-                내역을 확인할 수 있는 사내 업무용 서비스입니다. 롯데중앙연구소
-                안전센터가 기획하고 자사가 개발했으며, 저는 관리자 페이지 전반과 사용자
-                화면 일부를 맡았습니다.
-              </p>
-              <p>
-                OCR과 공공 API로 인증번호 확인 절차를 줄인 점을 인정받아 2024
-                스마트앱어워드 생활안전분야 대상을 받았습니다.
-              </p>
-
-              <h4>관리자 페이지 개발</h4>
-              <ul class="plain">
-                <li>
-                  공통 구조: 레이아웃과 메뉴, 목록·상세용 테이블, 페이지네이션, 로그인
-                  가드
-                </li>
-                <li>
-                  대시보드: 기간 조회, 품목별 유효·비유효 집계, 추이
-                  차트(<code>chart.js</code>)
-                </li>
-                <li>
-                  요청·품목 관리: 전기용품, 생활용품, 어린이용품, 화학제품,
-                  전파적합성의 목록, 필터, 상세 조회
-                </li>
-                <li>
-                  운영 관리: 담당자, 인증코드, 월별 OCR 한도 설정과 공지사항·이용가이드
-                  관리
-                </li>
-              </ul>
-              <p>
-                조회 조건을 URL에 저장해 새로고침하거나 링크를 공유해도 같은 결과가
-                보이게 했고, 필터 결과를 엑셀로 내려받을 수 있게 했습니다.
-              </p>
-
-              <h4>사용자 화면 개선</h4>
-              <p>
-                조회할 이미지를 고르는 흐름, 결과의 유효성 판정과 상세 화면, 이력 조회
-                화면을 개선했습니다. 하드코딩된 값을 제거하고, 처리 결과를 알려 주는
-                토스트 메시지와 로그인 예외 처리를 추가했습니다.
-              </p>
-            </div>
-            <div class="split-side">
-              <div class="infobox">
-                <div class="ib-head">L.Scan</div>
-                <div class="ib-rows">
-                  <div class="ib-row">
-                    <div class="k">참여 기간</div>
-                    <div class="v">2024.10 ~ 2025.01</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">81 / 229 (35%, 관리자 담당)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">규모</div>
-                    <div class="v">TS 파일 136개 · 페이지 13개</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기술 스택</div>
-                    <div class="v">
-                      Next.js 14(Pages Router), TanStack Query, Jotai, Chart.js
-                    </div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기획처</div>
-                    <div class="v">롯데중앙연구소 안전센터</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">수상 내역</div>
-                    <div class="v">
-                      2024 스마트앱어워드<br />생활안전분야 <b>대상</b> 수상
-                    </div>
-                  </div>
+          <h3 id="s3-etc"><span class="sec">3.5.</span>여러 분야에서 쌓은 경험</h3>
+          <p>
+            채용, 제품 안전, 커뮤니티, B2B, 광고 등 분야마다 다른 사용자와 업무
+            규칙에 맞춰 개발했습니다.
+          </p>
+          <table class="data wide projects">
+            <thead>
+              <tr>
+                <th>프로젝트</th>
+                <th>기간</th>
+                <th>기여도</th>
+                <th>담당한 일</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="s3-3">
+                <td data-label="프로젝트"><span><a href="https://connected456.co.kr" target="_blank" rel="noopener">커넥티드456</a></span></td>
+                <td data-label="기간">2024.10 ~ 2025.08</td>
+                <td class="num" data-label="기여도">50%</td>
+                <td data-label="내용">
+                  <span>
+                    중장년 채용 플랫폼. 초기 세팅과 MVP를 맡았고, 동료 퇴사 후 대부분을
+                    혼자 개발해 안정화와 인수인계까지 마쳤습니다. PC와 모바일은 라우트를
+                    나눠 따로 렌더링하고, 중장년 사용자에 맞춰 기본 글자 크기를
+                      18px로 키웠습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr id="s3-7">
+                <td data-label="프로젝트"><span>L.Scan</span></td>
+                <td data-label="기간">2024.10 ~ 2025.01</td>
+                <td class="num" data-label="기여도">35%</td>
+                <td data-label="내용">
+                  <span>
+                    롯데중앙연구소 안전센터의 제품 안전 확인 서비스. 관리자 페이지 전반과
+                    사용자 화면 일부를 개발하고, 조회 조건을 URL에 저장해 새로고침이나
+                      공유 후에도 유지되게 했습니다. 서비스가 2024 스마트앱어워드
+                    생활안전분야 대상을 받았습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr id="s3-6">
+                <td data-label="프로젝트"><span>more</span></td>
+                <td data-label="기간">2026.07 ~ 2026.10</td>
+                <td class="num" data-label="기여도">57%</td>
+                <td data-label="내용">
+                  <span>
+                    모임·클래스 플랫폼. 위치 공유, 1/N 정산, 일정 투표가 들어간 실시간
+                    채팅(WebSocket·STOMP)과 LLM 기반 모임 성향 질문, 매칭률을
+                    개발했습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr id="s3-8">
+                <td data-label="프로젝트"><span>썸띵</span></td>
+                <td data-label="기간">2025.09 ~ 2025.11</td>
+                <td class="num" data-label="기여도">46%</td>
+                <td data-label="내용">
+                  <span>
+                    스프레드시트로 하던 업무를 합친 상품 관리 백오피스. 상품·SKU·공급사
+                    관리와 대용량 엑셀 업로드를 개발하고, 실무진이 쉽게 적응하도록 기존
+                      작업 순서를 유지했습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="프로젝트"><span>populers</span></td>
+                <td data-label="기간">2026.04 ~ 2026.05</td>
+                <td class="num" data-label="기여도">51%</td>
+                <td data-label="내용">
+                  <span>
+                    인플루언서와 광고주를 연결하는 SNS 광고 플랫폼. WebSocket·STOMP 기반
+                    실시간 채팅을 개발했습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="프로젝트"><span>한국 중장년 협회</span></td>
+                <td data-label="기간">2025.07 (2주)</td>
+                <td class="num" data-label="기여도">100%</td>
+                <td data-label="내용">
+                  <span>
+                    커넥티드456의 자매 서비스. 프론트엔드를 단독으로 개발했습니다.
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="프로젝트"><span>wier</span></td>
+                <td data-label="기간">2025.02 ~ 2026.02</td>
+                <td class="num" data-label="기여도">25%</td>
+                <td data-label="내용">
+                  <span>
+                    자사 웹사이트. 드래그에 반응하는 글자 색상, 스포트라이트 조명 등 랜딩
+                    애니메이션을 구현했습니다.
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="shot-grid tall">
+            <figure>
+              <div
+                class="figph"
+                data-image="06-pubg"
+                data-width="1920"
+                data-height="4156"
+                data-alt="PUBG PLAYERS TOUR 메인과 통계"
+              >
+                <span class="label">IMAGE 06</span>
+                <div class="desc">
+                  <b>메인 + 통계 페이지</b><br />공식 영상 배너가 있는 메인과,
+                  외부 API로 받아 온 팀 통계 표를 위아래로. <b>1200×1000</b>
                 </div>
               </div>
+              <figcaption>PUBG PLAYERS TOUR</figcaption>
+            </figure>
+            <figure>
+              <div
+                class="figph"
+                data-image="05-connected"
+                data-width="1920"
+                data-height="3933"
+                data-alt="커넥티드456 PC와 모바일 화면"
+              >
+                <span class="label">IMAGE 05</span>
+                <div class="desc">
+                  <b>PC·모바일 화면 비교</b><br />같은 메인을 PC와 모바일로
+                  나란히. 레이아웃이 아예 다르다는 점이 드러나야 합니다.
+                  <b>1400×800</b>
+                </div>
+              </div>
+              <figcaption>커넥티드456</figcaption>
+            </figure>
+            <figure>
               <div
                 class="figph"
                 data-image="09-lscan"
@@ -1701,57 +1684,26 @@
                   <b>1200×750</b>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <!-- 3.8 -->
-          <h3 id="s3-8">
-            <span class="sec">3.8.</span>썸띵 — B2B 상품 관리 시스템
-          </h3>
-
-          <div class="split">
-            <div class="split-main">
-              <p>
-                스프레드시트와 파워포인트로 하던 상품 관리 업무를 하나로 합친
-                백오피스입니다. 개발 중인 프로젝트에 합류해 2개월 동안 297커밋(46%)을
-                작성했고, 상품·SKU·옵션·공급사 관리와 데이터 비교 화면을 개발했습니다.
-              </p>
-
-              <h4>대용량 엑셀 업로드</h4>
-              <p>
-                엑셀로 관리하던 상품 데이터를 한 번에 올릴 수 있게 했습니다. 파일을
-                파싱하고 검증하는 동안 로딩 상태를 분명히 보여 주고 중복 클릭 같은 실수를
-                막았습니다.
-              </p>
-
-              <h4>기존 업무 방식을 유지한 화면 설계</h4>
-              <p>
-                실무진이 새 시스템에 쉽게 적응하도록 여러 차례 UX 회의를 거쳐 기존 작업
-                순서는 유지하고 필요한 기능만 더했습니다.
-              </p>
-            </div>
-            <div class="split-side">
-              <div class="infobox">
-                <div class="ib-head">썸띵</div>
-                <div class="ib-rows">
-                  <div class="ib-row">
-                    <div class="k">참여 기간</div>
-                    <div class="v">2025.09 ~ 2025.11 (합류 후 2개월)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">커밋 기여도</div>
-                    <div class="v">297 / 644 (46%)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">규모</div>
-                    <div class="v">TS 파일 195개</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">성격</div>
-                    <div class="v">B2B 내부 상품 관리 백오피스</div>
-                  </div>
+              <figcaption>L.Scan</figcaption>
+            </figure>
+            <figure>
+              <div
+                class="figph"
+                data-image="08-more"
+                data-width="1920"
+                data-height="5142"
+                data-alt="more 채팅방 화면"
+              >
+                <span class="label">IMAGE 08</span>
+                <div class="desc">
+                  <b>채팅방 기능 화면</b><br />1/N 정산, 일정 변경 투표, 위치
+                  공유가 보이는 채팅방. 기능이 한 화면에 모여 있다는 점이 핵심.
+                  <b>600×900</b>
                 </div>
               </div>
+              <figcaption>more</figcaption>
+            </figure>
+            <figure>
               <div
                 class="figph"
                 data-image="11-sumthing"
@@ -1766,7 +1718,8 @@
                   맞습니다. <b>1200×750</b>
                 </div>
               </div>
-            </div>
+              <figcaption>썸띵</figcaption>
+            </figure>
           </div>
 
           <!-- ========== 4 ========== -->
@@ -1777,8 +1730,8 @@
             라이브러리
           </h3>
           <p>
-            프로젝트마다 다시 쓰던 유틸과 커스텀 훅을 묶은 라이브러리입니다. (51 /
-            98 커밋, 52% 기여) 템플릿에 넣는 대신 npm private 패키지로 배포해, 어떤
+            프로젝트마다 다시 쓰던 유틸과 커스텀 훅을 묶은 라이브러리입니다. (기여도
+            52%) 템플릿에 넣는 대신 npm private 패키지로 배포해, 어떤
             프로젝트에서든 설치만 하면 쓸 수 있습니다. Vite로 빌드하고 Storybook과
             Vitest를 붙였으며, GitHub 태그를 push하면 GitHub Actions가 자동으로
             배포합니다.
@@ -1801,10 +1754,10 @@
             설치해 쓸 수 있게 했습니다.
           </p>
 
-          <h3><span class="sec">4.2.</span>React Native 템플릿</h3>
+          <h3 id="s4-2"><span class="sec">4.2.</span>React Native 템플릿</h3>
           <p>
             웹뷰 기반 하이브리드 앱의 반복 설정을 줄이기 위해 단독으로 만든 사내
-            템플릿입니다. (15 / 15 커밋) WebView 설정, 타입이 있는 네이티브 브릿지,
+            템플릿입니다. WebView 설정, 타입이 있는 네이티브 브릿지,
             소셜 로그인, 딥링크, 위치, FCM 푸시를 포함합니다. 스토어에 출시한
             <a href="#s3-5">쓸모</a> 앱의 구조와 설정을 바탕으로 정리했습니다.
           </p>
@@ -1831,21 +1784,24 @@
           </p>
 
           <div
-            class="figph"
+            class="figph wf-wide"
             data-image="10-workflow"
-            data-width="1936"
-            data-height="544"
-            data-alt="관리자 페이지 생성 워크플로우"
+            data-width="2562"
+            data-height="879"
+            data-alt="관리자 페이지 개발 과정 비교. 기존 방식은 1주일~한 달, AI 도입 방식은 2~3일"
           >
             <span class="label">IMAGE 10</span>
-            <div class="desc">
-              <b>워크플로우 다이어그램</b><br />
-              공통 컴포넌트 준비 → 화면 목록·유저 플로우 문서 작성 → AI가 CRUD
-              뼈대 생성 → 프로젝트 고유 기능 추가 → 디테일 보정. 각 단계 아래
-              소요 시간을 적고, 전후 비교(1주~1달 → 2~3일)를 함께 넣으면
-              설득력이 올라갑니다.
-              <b>1400×400</b> 가로형.
-            </div>
+            <div class="desc"><b>관리자 페이지 개발 과정 비교</b></div>
+          </div>
+          <div
+            class="figph wf-narrow"
+            data-image="10-workflow-mobile"
+            data-width="1400"
+            data-height="2280"
+            data-alt="관리자 페이지 개발 과정 비교. 기존 방식은 1주일~한 달, AI 도입 방식은 2~3일"
+          >
+            <span class="label">IMAGE 10</span>
+            <div class="desc"><b>관리자 페이지 개발 과정 비교</b></div>
           </div>
 
           <p>
@@ -1880,45 +1836,18 @@
           </blockquote>
 
           <!-- ========== 6 ========== -->
-          <h2 id="s6"><span class="sec">6.</span>기타 프로젝트</h2>
-          <table class="data wide">
-            <thead>
-              <tr>
-                <th>프로젝트</th>
-                <th>기간</th>
-                <th>커밋</th>
-                <th>주요 역할 및 작업 내용</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="프로젝트">populers</td>
-                <td data-label="기간">2026.04 ~ 2026.05</td>
-                <td class="num" data-label="커밋">74 / 144</td>
-                <td data-label="내용">
-                  인플루언서와 광고주를 연결하는 SNS 광고 플랫폼. WebSocket·STOMP 기반 실시간 채팅 개발
-                </td>
-              </tr>
-              <tr>
-                <td data-label="프로젝트">wier</td>
-                <td data-label="기간">2025.02 ~ 2026.02</td>
-                <td class="num" data-label="커밋">130 / 513</td>
-                <td data-label="내용">
-                  자사 웹사이트. 드래그에 반응하는 글자 색상, 스포트라이트 조명 등 랜딩 애니메이션 구현
-                </td>
-              </tr>
-              <tr>
-                <td data-label="프로젝트">한국 중장년 협회</td>
-                <td data-label="기간">2025.07 (2주)</td>
-                <td class="num" data-label="커밋">31 / 31</td>
-                <td data-label="내용">
-                  <span
-                    ><a href="#s3-3">커넥티드456</a>의 자매 서비스. 프론트엔드 단독 개발</span
-                  >
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <h2 id="s6"><span class="sec">6.</span>앞으로 하고 싶은 일</h2>
+          <p>
+            여러 외주 프로젝트를 거치며 낯선 분야의 업무 규칙을 빠르게 파악하고,
+            초기 세팅부터 출시와 인수인계까지 책임지는 경험을 쌓았습니다.
+            <a href="#s3-1">유니틱스</a>에서는 출시 이후에도 기술 부채를 정리하고
+            운영 기준을 세우며 서비스를 개선하고 있습니다.
+          </p>
+          <p>
+            다음에는 하나의 제품에 몰입하고 싶습니다. 넓은 경험에서 얻은 시야로
+            제품을 이해하고, 코드 한 줄 한 줄에 이유를 물으며 오래, 깊이 있게
+            발전시키겠습니다.
+          </p>
           <div class="doc-foot">
             커밋 수, 파일 수, 기간은 각 프로젝트의 Git 기록과 <code>package.json</code>에서 확인한 수치입니다. 기간은 프로젝트 전체 일정이 아니라 직접 참여한 기간입니다.
           </div>
