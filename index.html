@@ -60,6 +60,9 @@
         font-size: 15px;
         line-height: 1.75;
         letter-spacing: -0.003em;
+        /* 한국어가 단어 중간에서 끊기지 않게 한다. */
+        word-break: keep-all;
+        overflow-wrap: break-word;
       }
       .page {
         position: relative;
@@ -334,7 +337,6 @@
       }
       .ib-row .v {
         overflow-wrap: anywhere;
-        word-break: break-word;
       }
       .ib-row .v a {
         overflow-wrap: anywhere;
@@ -623,7 +625,6 @@
         vertical-align: top;
         min-width: 0;
         overflow-wrap: anywhere;
-        word-break: break-word;
       }
       table.data th {
         background: var(--bg-soft);
@@ -697,6 +698,66 @@
         border-top: 1px solid var(--line);
         font-size: 12.3px;
         color: var(--text-sub);
+      }
+
+      /* 화면에서만 글자와 여백을 넉넉하게 한다. PDF의 글자 크기와 여백은 그대로 둔다. */
+      @media screen {
+        body {
+          font-size: 15.5px;
+          line-height: 1.8;
+        }
+        .lead {
+          font-size: 16.3px;
+        }
+        h2 {
+          margin: 72px 0 20px;
+        }
+        h3 {
+          font-size: 18.5px;
+          margin: 48px 0 14px;
+        }
+        h3[id^="s3-"] {
+          margin-top: 84px;
+        }
+        h2 + h3,
+        h2 + h3[id^="s3-"] {
+          margin-top: 28px;
+        }
+        h4 {
+          font-size: 16px;
+          margin: 30px 0 10px;
+        }
+        ul.plain li {
+          margin: 7px 0;
+        }
+        .infobox {
+          font-size: 13.5px;
+        }
+        table.data {
+          font-size: 14px;
+        }
+        table.data th,
+        table.data td {
+          padding: 10px 12px;
+        }
+        .card {
+          padding: 26px 28px 12px;
+        }
+        .card h3 {
+          margin: 0 0 10px;
+          font-size: 16.5px;
+        }
+      }
+      @media screen and (max-width: 640px) {
+        h2 {
+          margin-top: 60px;
+        }
+        h3[id^="s3-"] {
+          margin-top: 68px;
+        }
+        .card {
+          padding: 22px 20px 10px;
+        }
       }
 
       @page {
@@ -1090,23 +1151,6 @@
                   API와 스택 트레이스, 사용자 행동 기록(replay)으로 원인을 찾습니다.
                 </li>
               </ul>
-
-              <h4>담당자마다 달랐던 관리자 페이지 통일</h4>
-              <ul class="plain">
-                <li>
-                  <b>문제</b>: 개발 시기와 담당자가 달라 관리자 목록 페이지마다 동작이
-                  조금씩 달랐습니다.
-                </li>
-                <li>
-                  <b>선택</b>: 상태 관리와 UI 동작 기준을 342줄 분량의
-                  <code>docs/admin-state-convention.md</code>로 정리하고, 이 문서에 맞춰
-                  목록 페이지를 다시 만들었습니다.
-                </li>
-                <li>
-                  <b>결과</b>: 목록 페이지의 동작이 같아졌고, 이 문서는 이후
-                  <a href="#s5">관리자 페이지 생성 워크플로우</a>의 출발점이 됐습니다.
-                </li>
-              </ul>
             </div>
             <div class="split-side">
               <div class="infobox">
@@ -1169,6 +1213,23 @@
               </div>
             </div>
           </div>
+          <h4>담당자마다 달랐던 관리자 페이지 통일</h4>
+          <ul class="plain">
+            <li>
+              <b>문제</b>: 개발 시기와 담당자가 달라 관리자 목록 페이지마다 동작이
+              조금씩 달랐습니다.
+            </li>
+            <li>
+              <b>선택</b>: 상태 관리와 UI 동작 기준을 342줄 분량의
+              <code>docs/admin-state-convention.md</code>로 정리하고, 이 문서에 맞춰
+              목록 페이지를 다시 만들었습니다.
+            </li>
+            <li>
+              <b>결과</b>: 목록 페이지의 동작이 같아졌고, 이 문서는 이후
+              <a href="#s5">관리자 페이지 생성 워크플로우</a>의 출발점이 됐습니다.
+            </li>
+          </ul>
+
           <h4>엑셀 업로드로 초대권 일괄 발송</h4>
           <p>
             관리자 페이지에서 엑셀 템플릿을 내려받아 명단을 채워 올리면, 해당
@@ -1294,7 +1355,7 @@
             <span class="sec">3.3.</span>onui — AI 기반 전문가 상담 플랫폼
           </h3>
 
-          <div class="split">
+          <div class="split joined">
             <div class="split-main">
               <p>
                 분야별 전문가와 이용자를 1:1 상담(대면·전화·화상)과 세미나로 연결하는
@@ -1359,27 +1420,6 @@
                 크게 줄어든 부분은 문서와 규칙 기반의
                 <a href="#s5">AI 워크플로우</a>로 만든 관리자 페이지입니다.
               </p>
-
-              <h4>캐시 갱신 누락을 막는 뮤테이션 규칙</h4>
-              <ul class="plain">
-                <li>
-                  <b>문제</b>: 데이터를 등록하거나 수정한 뒤에도 이전 캐시가 남아 화면에
-                  반영되지 않았습니다. 훅 이름(<code>useGetChatMembers</code>)과 쿼리
-                  키(<code>['members', 'chat']</code>)가 달라 갱신할 키를 찾기도
-                  헷갈렸습니다.
-                </li>
-                <li>
-                  <b>선택</b>: <code>useMutation</code>을 <code>useApiMutation</code>으로
-                  감싸 갱신할 쿼리 키를 반드시 선언하게 했습니다. 컴포넌트에서
-                  <code>invalidateQueries</code>를 직접 호출하지 않도록 하고, 쿼리 키는
-                  훅 이름에서 <code>use</code>만 뺀 <code>getChatMembers</code>로
-                  통일했습니다.
-                </li>
-                <li>
-                  <b>결과</b>: 갱신할 데이터를 코드에서 명확히 지정하게 됐고, 규칙을 AI
-                  규칙 파일에도 적어 AI가 작성하는 코드에도 같은 기준을 적용했습니다.
-                </li>
-              </ul>
             </div>
             <div class="split-side">
               <div class="infobox">
@@ -1434,6 +1474,27 @@
               </div>
             </div>
           </div>
+
+          <h4>캐시 갱신 누락을 막는 뮤테이션 규칙</h4>
+          <ul class="plain">
+            <li>
+              <b>문제</b>: 데이터를 등록하거나 수정한 뒤에도 이전 캐시가 남아 화면에
+              반영되지 않았습니다. 훅 이름(<code>useGetChatMembers</code>)과 쿼리
+              키(<code>['members', 'chat']</code>)가 달라 갱신할 키를 찾기도
+              헷갈렸습니다.
+            </li>
+            <li>
+              <b>선택</b>: <code>useMutation</code>을 <code>useApiMutation</code>으로
+              감싸 갱신할 쿼리 키를 반드시 선언하게 했습니다. 컴포넌트에서
+              <code>invalidateQueries</code>를 직접 호출하지 않도록 하고, 쿼리 키는
+              훅 이름에서 <code>use</code>만 뺀 <code>getChatMembers</code>로
+              통일했습니다.
+            </li>
+            <li>
+              <b>결과</b>: 갱신할 데이터를 코드에서 명확히 지정하게 됐고, 규칙을 AI
+              규칙 파일에도 적어 AI가 작성하는 코드에도 같은 기준을 적용했습니다.
+            </li>
+          </ul>
 
           <h4>화상 채팅 화면</h4>
           <div class="shot-grid">
