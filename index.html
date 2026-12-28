@@ -100,10 +100,27 @@
       }
       .profile {
         display: grid;
-        grid-template-columns: 320px minmax(0, 1fr);
+        grid-template-columns: 260px minmax(0, 1fr);
         border: 1px solid var(--line-strong);
         margin: 0 0 28px;
         background: #fff;
+      }
+      .pf-head {
+        grid-column: 1 / -1;
+        padding: 13px 16px;
+        background: #3d4348;
+        color: #fff;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .pf-name {
+        display: block;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+      .pf-role {
+        font-size: 13.5px;
+        color: #dfe3e6;
       }
       .profile .figph {
         margin: 0;
@@ -133,14 +150,36 @@
         border-bottom: none;
       }
       .profile table.data th {
-        width: 88px;
+        width: 96px;
+        text-align: center;
+        vertical-align: middle;
+        color: #4a5055;
       }
-      .profile .stack {
-        display: block;
-        line-height: 1.55;
+      .profile table.data td {
+        vertical-align: middle;
+        line-height: 1.6;
       }
-      .profile .stack span {
+      .profile table.data tr > * {
+        border-color: var(--line);
+      }
+      .profile .sub {
         display: block;
+        font-size: 0.93em;
+        color: var(--text-sub);
+      }
+      .profile .item {
+        white-space: nowrap;
+      }
+      .profile .item + .item::before {
+        content: "· ";
+      }
+      @media screen and (max-width: 640px) {
+        .profile .item {
+          display: block;
+        }
+        .profile .item + .item::before {
+          content: none;
+        }
       }
       .mast-overview h2 {
         margin-top: 0;
@@ -487,7 +526,7 @@
       .profile .figph.has-img a {
         height: auto;
         width: 100%;
-        max-width: 168px;
+        max-width: 196px;
         margin: 0 auto;
       }
       .profile .figph.has-img img {
@@ -535,6 +574,15 @@
       .figph.has-img {
         border-style: solid;
         border-color: var(--line-strong);
+      }
+      .profile .figph.has-img {
+        border-width: 0 1px 0 0;
+        border-color: var(--line);
+      }
+      @media screen and (max-width: 980px) {
+        .profile .figph.has-img {
+          border-width: 0 0 1px;
+        }
       }
       .wf-narrow {
         display: none;
@@ -899,6 +947,10 @@
             </h1>
           </div>
           <div class="profile" id="s-info">
+            <div class="pf-head">
+              <strong class="pf-name">김지우</strong>
+              <span class="pf-role">웹 프론트엔드 / React Native 개발자</span>
+            </div>
             <div class="figph" data-image="02-profile" data-width="1121" data-height="1440" data-alt="프로필 사진">
               <span class="label">IMAGE 02</span>
               <div class="desc">
@@ -908,72 +960,79 @@
             </div>
             <table class="data">
               <tr>
-                <th>이름</th>
-                <td>김지우</td>
-              </tr>
-              <tr>
-                <th>직군</th>
-                <td>웹 프론트엔드 / React Native 개발자</td>
-              </tr>
-              <tr>
                 <th>경력</th>
-                <td>주식회사 위어 2024.03.05 ~ 재직 중</td>
+                <td>
+                  <b>주식회사 위어</b>
+                  <span class="sub">2024.03.05 ~ 재직 중</span>
+                </td>
               </tr>
               <tr>
                 <th>프로젝트</th>
-                <td>총 14개 프로젝트 참여 (사내 공용 자산 3개 포함, 단독 개발 4개)</td>
+                <td>
+                  <b>총 14개 참여, 4개 단독 개발</b>
+                  <span class="sub">사내 공용 자산 3개 포함</span>
+                </td>
               </tr>
               <tr>
                 <th>주력 스택</th>
                 <td>
-                  Next.js, React, TypeScript, React Native · Jotai, TanStack
-                  Query
+                  Next.js, React, TypeScript, React Native, Jotai, TanStack Query
                 </td>
               </tr>
               <tr>
-                <th>연락처</th>
+                <th>수상</th>
                 <td>
-                  <a href="mailto:sdwrde12@gmail.com">sdwrde12@gmail.com</a> ·
-                  010-3959-9794 ·
-                  <a
-                    href="https://github.com/joojue"
-                    target="_blank"
-                    rel="noopener"
-                    >github.com/joojue</a
+                  <b>2024 스마트앱어워드 생활안전분야 대상</b>
+                  <span class="sub"
+                    ><a href="#s3-7">L.Scan</a> · 2024.12.18</span
                   >
                 </td>
               </tr>
               <tr>
                 <th>학력</th>
                 <td>
-                  <span class="stack">
-                    <span
-                      >한국외국어대학교 세르비아크로아티아어과 졸업 (2017.03 ~
-                      2023.08)</span
-                    >
-                    <span>학과 및 단과대학 학생회장</span>
-                    <span
-                      >컴퓨터공학과 자율선택 29학점 이수 (자료구조, 알고리즘,
-                      정보보안, 웹 프로그래밍, 운영체제, 데이터베이스)</span
-                    >
-                  </span>
+                  <b>한국외국어대학교 세르비아크로아티아어과 졸업</b>
+                  <span class="sub"
+                    >2017.03 ~ 2023.08 · 학과 및 단과대학 학생회장</span
+                  >
+                  <span class="sub"
+                    >컴퓨터공학과 자율선택 29학점 이수 (자료구조, 알고리즘,
+                    정보보안, 웹 프로그래밍, 운영체제, 데이터베이스)</span
+                  >
                 </td>
               </tr>
               <tr>
                 <th>교육</th>
-                <td>슈퍼코딩 웹 프론트엔드 부트캠프 (2023.04 ~ 2023.11)</td>
-              </tr>
-              <tr>
-                <th>수상</th>
                 <td>
-                  2024 스마트앱어워드 생활안전분야 대상 (2024.12.18) —
-                  <a href="#s3-7">L.Scan</a> (관리자 페이지와 사용자 화면 일부 담당)
+                  <b>슈퍼코딩 웹 프론트엔드 부트캠프</b>
+                  <span class="sub">2023.04 ~ 2023.11</span>
                 </td>
               </tr>
               <tr>
-                <th>웹 링크</th>
+                <th>연락처</th>
                 <td>
-                  <a href="https://joojue.github.io" target="_blank">https://joojue.github.io</a>
+                  <span class="item"
+                    ><a href="mailto:sdwrde12@gmail.com">sdwrde12@gmail.com</a></span
+                  >
+                  <span class="item">010-3959-9794</span>
+                </td>
+              </tr>
+              <tr>
+                <th>링크</th>
+                <td>
+                  <span class="item"
+                    ><a href="https://joojue.github.io" target="_blank" rel="noopener"
+                      >joojue.github.io</a
+                    ></span
+                  >
+                  <span class="item"
+                    ><a
+                      href="https://github.com/joojue"
+                      target="_blank"
+                      rel="noopener"
+                      >github.com/joojue</a
+                    ></span
+                  >
                 </td>
               </tr>
             </table>
