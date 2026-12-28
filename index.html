@@ -726,7 +726,7 @@
             </h1>
           </div>
           <div class="profile" id="s-info">
-            <div class="figph" data-image="02-profile" data-alt="프로필 사진">
+            <div class="figph" data-image="02-profile" data-width="1121" data-height="1440" data-alt="프로필 사진">
               <span class="label">IMAGE 02</span>
               <div class="desc">
                 <b>프로필 사진</b><br />정면 상반신, 단색 배경. 정장보다
@@ -1082,6 +1082,8 @@
               <div
                 class="figph"
                 data-image="03-eticket"
+                data-width="1920"
+                data-height="4579"
                 data-alt="eticket 메인 화면"
               >
                 <span class="label">IMAGE 03</span>
@@ -1236,6 +1238,8 @@
               <div
                 class="figph"
                 data-image="04-onui"
+                data-width="1920"
+                data-height="4795"
                 data-alt="onui 화상 상담 화면"
               >
                 <span class="label">IMAGE 04</span>
@@ -1253,6 +1257,8 @@
             <div
               class="figph"
               data-image="04-onui-1"
+              data-width="1934"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 1"
             >
               <span class="label">IMAGE 04-1</span>
@@ -1261,6 +1267,8 @@
             <div
               class="figph"
               data-image="04-onui-2"
+              data-width="1920"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 2"
             >
               <span class="label">IMAGE 04-2</span>
@@ -1269,6 +1277,8 @@
             <div
               class="figph"
               data-image="04-onui-3"
+              data-width="1934"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 3"
             >
               <span class="label">IMAGE 04-3</span>
@@ -1277,6 +1287,8 @@
             <div
               class="figph"
               data-image="04-onui-4"
+              data-width="1920"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 4"
             >
               <span class="label">IMAGE 04-4</span>
@@ -1285,6 +1297,8 @@
             <div
               class="figph"
               data-image="04-onui-5"
+              data-width="1920"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 5"
             >
               <span class="label">IMAGE 04-5</span>
@@ -1293,6 +1307,8 @@
             <div
               class="figph"
               data-image="04-onui-6"
+              data-width="1920"
+              data-height="1080"
               data-alt="onui 화상 상담 화면 6"
             >
               <span class="label">IMAGE 04-6</span>
@@ -1416,6 +1432,8 @@
               <div
                 class="figph"
                 data-image="05-connected"
+                data-width="1920"
+                data-height="3933"
                 data-alt="커넥티드456 PC와 모바일 화면"
               >
                 <span class="label">IMAGE 05</span>
@@ -1501,6 +1519,8 @@
               <div
                 class="figph"
                 data-image="06-pubg"
+                data-width="1920"
+                data-height="4156"
                 data-alt="PUBG PLAYERS TOUR 메인과 통계"
               >
                 <span class="label">IMAGE 06</span>
@@ -1596,6 +1616,8 @@
               <div
                 class="figph"
                 data-image="07-sseulmo"
+                data-width="1920"
+                data-height="3179"
                 data-alt="쓸모 앱 스크린샷"
               >
                 <span class="label">IMAGE 07</span>
@@ -1683,6 +1705,8 @@
               <div
                 class="figph"
                 data-image="08-more"
+                data-width="1920"
+                data-height="5142"
                 data-alt="more 채팅방 화면"
               >
                 <span class="label">IMAGE 08</span>
@@ -1789,6 +1813,8 @@
               <div
                 class="figph"
                 data-image="09-lscan"
+                data-width="1920"
+                data-height="3182"
                 data-alt="L.Scan 관리자 대시보드"
               >
                 <span class="label">IMAGE 09</span>
@@ -1866,6 +1892,8 @@
               <div
                 class="figph"
                 data-image="11-sumthing"
+                data-width="1920"
+                data-height="3109"
                 data-alt="썸띵 상품 업로드 화면"
               >
                 <span class="label">IMAGE 11</span>
@@ -1975,6 +2003,8 @@
           <div
             class="figph"
             data-image="10-workflow"
+            data-width="1936"
+            data-height="544"
             data-alt="관리자 페이지 생성 워크플로우"
           >
             <span class="label">IMAGE 10</span>
@@ -2089,33 +2119,40 @@
     </div>
     <script>
       (function () {
-        var exts = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
+        // 같은 이름의 파일이 여러 개면 앞쪽 확장자가 우선한다.
+        var exts = [".webp", ".png", ".jpg", ".jpeg", ".gif"];
         document.querySelectorAll("[data-image]").forEach(function (box) {
           var base = "images/" + box.getAttribute("data-image");
           var i = 0;
-          function tryNext() {
-            if (i >= exts.length) return;
-            var probe = new Image();
-            var src = base + exts[i];
-            probe.onload = function () {
-              var img = document.createElement("img");
-              img.src = src;
-              img.alt = box.getAttribute("data-alt") || "";
-              var link = document.createElement("a");
-              link.href = src;
-              link.target = "_blank";
-              link.rel = "noopener noreferrer";
-              link.appendChild(img);
-              box.insertBefore(link, box.firstChild);
-              box.classList.add("has-img");
-            };
-            probe.onerror = function () {
-              i += 1;
-              tryNext();
-            };
-            probe.src = src;
+          var link = document.createElement("a");
+          var img = document.createElement("img");
+          function use(ext) {
+            link.href = base + ext;
+            img.src = base + ext;
           }
-          tryNext();
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          img.alt = box.getAttribute("data-alt") || "";
+          // loading은 src보다 먼저 지정해야 화면 밖 이미지를 바로 받지 않는다.
+          img.loading = "lazy";
+          // 이미지를 받기 전에도 자리를 확보해 본문이 밀리지 않게 한다.
+          if (box.hasAttribute("data-width")) {
+            img.width = box.getAttribute("data-width");
+            img.height = box.getAttribute("data-height");
+          }
+          img.onerror = function () {
+            i += 1;
+            if (i < exts.length) {
+              use(exts[i]);
+            } else {
+              box.removeChild(link);
+              box.classList.remove("has-img");
+            }
+          };
+          use(exts[0]);
+          link.appendChild(img);
+          box.insertBefore(link, box.firstChild);
+          box.classList.add("has-img");
         });
       })();
     </script>
