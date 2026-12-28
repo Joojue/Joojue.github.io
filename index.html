@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>김지우 (프론트엔드 개발자) - 포트폴리오</title>
-    <meta name="description" content="웹 프론트엔드 / React Native 개발자 김지우의 포트폴리오입니다. 총 14개 프로젝트에 참여해 4개를 단독 개발했습니다. 대표작은 골프 티켓 예매 플랫폼 유니틱스, AI 상담 플랫폼 onui, 건설업체 연결 서비스 쓸모, L.Scan입니다." />
+    <meta name="description" content="웹 프론트엔드 / React Native 개발자 김지우의 포트폴리오입니다. 총 14개 프로젝트에 참여해 4개를 단독 개발했습니다. 대표작은 골프 티켓 예매 플랫폼 유니틱스, 중장년 채용 플랫폼 커넥티드456, AI 상담 플랫폼 onui, 건설업체 연결 서비스 쓸모입니다." />
     <link rel="canonical" href="https://joojue.github.io/" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -556,7 +556,7 @@
         min-height: 140px;
       }
       .shot-grid.tall {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .shot-grid figure {
         margin: 0;
@@ -906,7 +906,7 @@
                 <th>수상</th>
                 <td>
                   2024 스마트앱어워드 생활안전분야 대상 (2024.12.18) —
-                  <a href="#s3-7">L.Scan</a>
+                  <a href="#s3-7">L.Scan</a> (관리자 페이지와 사용자 화면 일부 담당)
                 </td>
               </tr>
               <tr>
@@ -955,6 +955,10 @@
                 <a href="#s3-1">유니틱스</a>: 2년 6개월째 운영 중인 골프 티켓 예매
                 플랫폼. 2025년 국내 골프 티켓 유통 점유율 1위, 결제
                 에러율 0.01%
+              </li>
+              <li>
+                <a href="#s3-3">커넥티드456</a>: 10개월 동안 728커밋을 작성하고
+                안정화와 인수인계까지 마친 중장년 채용 플랫폼
               </li>
               <li>
                 <a href="#s3-2">onui</a>: 4개월 동안 130개 페이지를 단독으로 개발한
@@ -1178,8 +1182,116 @@
             같은 구조를 유지하고 있습니다.
           </p>
 
+          <h3 id="s3-3">
+            <span class="sec">3.2.</span>커넥티드456 — 중장년 채용 플랫폼
+          </h3>
+
+          <div class="split">
+            <div class="split-main">
+              <p>
+                중장년 구직자와 기업을 연결하는 채용 플랫폼입니다. 채용 공고와 매칭,
+                커뮤니티, 부트캠프 신청 기능과 관리자 페이지를 개발했습니다.
+                <a href="#s3-1">유니틱스</a> 다음으로 많은 커밋을 작성한
+                프로젝트입니다.
+              </p>
+
+              <h4>동료 퇴사 이후 안정화와 인수인계까지 완료</h4>
+              <ul class="plain">
+                <li>
+                  <b>문제</b>: 프론트엔드 2명으로 시작했지만 동료가 중간에 퇴사했습니다.
+                  새 팀원이 합류한 뒤에도 규모가 크고 이전 맥락을 파악하기 어려워
+                  대부분을 혼자 개발했습니다.
+                </li>
+                <li>
+                  <b>선택</b>: 2차 개발에서 넘겨받은 이력서 페이지는 버그가 많아, 고쳐
+                  쓰는 대신 새로 만들었습니다.
+                </li>
+                <li>
+                  <b>결과</b>: 초기 세팅과 MVP부터 서비스 안정화, 인수인계까지
+                  마쳤습니다.
+                </li>
+              </ul>
+
+              <h4>PC와 모바일 화면을 라우트에서 분리</h4>
+              <ul class="plain">
+                <li>
+                  <b>문제</b>: 중장년 사용자에 맞춘 PC와 모바일 UI가 크게 달랐고,
+                  클라이언트도 적응형 웹을 요청했습니다.
+                </li>
+                <li>
+                  <b>선택</b>: 한 컴포넌트에서 분기하면 코드가 복잡해질 것으로 보고,
+                  <code>[userAgent]</code> 라우트에서 <code>PcMain</code>과
+                  <code>MobileMain</code>을 따로 렌더링했습니다.
+                </li>
+                <li>
+                  <b>판단</b>: 관리할 화면은 늘었지만, 조건 분기가 쌓이는 것보다
+                  유지보수 부담이 적다고 봤습니다.
+                </li>
+              </ul>
+
+              <h4>중장년 사용자에 맞춘 화면과 기능</h4>
+              <p>
+                기본 글자 크기를 16px에서 18px로 키우고 전체 컴포넌트의 크기와 간격을
+                다시 조정했습니다. 국민건강보험 API를 연동해 자격과 경력을 확인하고,
+                인증 UI는 외부 위젯 없이 직접 만들었습니다. 앱 대신 홈 화면 추가를
+                쓰고 싶다는 클라이언트 요청에 따라 PWA도 적용했습니다.
+              </p>
+            </div>
+            <div class="split-side">
+              <div class="infobox">
+                <div class="ib-head">커넥티드456</div>
+                <div class="ib-rows">
+                  <div class="ib-row">
+                    <div class="k">참여 기간</div>
+                    <div class="v">2024.10 ~ 2025.08 (10개월)</div>
+                  </div>
+                  <div class="ib-row">
+                    <div class="k">기여도</div>
+                    <div class="v">728 / 1,438 커밋 (50%)</div>
+                  </div>
+                  <div class="ib-row">
+                    <div class="k">규모</div>
+                    <div class="v">TS 파일 742개 · 페이지 60개</div>
+                  </div>
+                  <div class="ib-row">
+                    <div class="k">기술 스택</div>
+                    <div class="v">
+                      Next.js 15(Pages Router), TanStack Query, Jotai, Sentry,
+                      next-pwa
+                    </div>
+                  </div>
+                  <div class="ib-row">
+                    <div class="k">서비스</div>
+                    <div class="v">
+                      <a
+                        href="https://connected456.co.kr"
+                        target="_blank"
+                        rel="noopener"
+                        >connected456.co.kr</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="figph"
+                data-image="05-connected"
+                data-width="1920"
+                data-height="3933"
+                data-alt="커넥티드456 PC와 모바일 화면"
+              >
+                <span class="label">IMAGE 05</span>
+                <div class="desc">
+                  <b>PC·모바일 화면 비교</b><br />같은 메인을 PC와 모바일로
+                  나란히. 레이아웃이 아예 다르다는 점이 드러나야 합니다.
+                  <b>1400×800</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <h3 id="s3-2">
-            <span class="sec">3.2.</span>onui — AI 기반 전문가 상담 플랫폼
+            <span class="sec">3.3.</span>onui — AI 기반 전문가 상담 플랫폼
           </h3>
 
           <div class="split">
@@ -1388,7 +1500,7 @@
           </div>
 
           <h3 id="s3-5">
-            <span class="sec">3.3.</span>쓸모 — 건설 업체 연결 서비스 (웹 + 앱)
+            <span class="sec">3.4.</span>쓸모 — 건설 업체 연결 서비스 (웹 + 앱)
           </h3>
 
           <div class="split">
@@ -1491,54 +1603,20 @@
           </div>
 
           <h3 id="s3-4">
-            <span class="sec">3.4.</span>PUBG PLAYERS TOUR — e스포츠 대회 사이트
+            <span class="sec">3.5.</span>PUBG PLAYERS TOUR — e스포츠 대회 사이트
           </h3>
-
-          <div class="split">
-            <div class="split-main">
-              <p>
-                크래프톤이 주최한 대회의 공식 웹사이트를 단독으로 개발했습니다. 대회
-                개막 일주일 전에 착수해 개막에 필요한 기능부터 만들고, 일주일 만에
-                실서버에 배포했습니다. 배틀그라운드 첫 화면 배너에 링크가 걸려 오픈 첫날
-                일일 방문자가 10만 명을 넘었습니다.
-              </p>
-              <p>
-                랭킹과 통계, 결과, 관리자 페이지는 대회가 진행되는 동안 차례로
-                추가했습니다. 일정이 짧아 세우지 못했던 캐싱 전략은 운영이 끝난 뒤
-                보완해, 중복 API 요청을 막고 Sentry 샘플링 비율을 낮췄습니다.
-              </p>
-            </div>
-            <div class="split-side">
-              <div class="infobox">
-                <div class="ib-head">PUBG PLAYERS TOUR</div>
-                <div class="ib-rows">
-                  <div class="ib-row">
-                    <div class="k">참여 기간</div>
-                    <div class="v">2025.04 ~ 2025.07 (집중 개발 3주)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기여도</div>
-                    <div class="v">67 / 71 커밋 (94%)</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">규모</div>
-                    <div class="v">TS 파일 131개 · 페이지 19개</div>
-                  </div>
-                  <div class="ib-row">
-                    <div class="k">기술 스택</div>
-                    <div class="v">
-                      Next.js 15, React 19, React Hook Form + Zod, Tailwind CSS
-                      4
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h3 id="s3-etc"><span class="sec">3.5.</span>여러 분야에서 쌓은 경험</h3>
           <p>
-            채용, 제품 안전, 커뮤니티, B2B, 광고 등 분야마다 다른 사용자와 업무
+            크래프톤이 주최한 대회의 공식 웹사이트를 단독으로 개발했습니다(기여도
+            94%). 개막 일주일 전에 착수해 필요한 기능부터 실서버에 배포했고, 랭킹과
+            통계, 관리자 페이지는 대회가 진행되는 동안 추가했습니다. 오픈 첫날 일일
+            방문자가 <strong>10만 명</strong>을 넘었습니다.
+          </p>
+
+          <h3 id="s3-etc">
+            <span class="sec">3.6.</span>여러 분야에서 쌓은 경험
+          </h3>
+          <p>
+            커뮤니티, 제품 안전, B2B, 광고 등 분야마다 다른 사용자와 업무
             규칙에 맞춰 개발했습니다.
           </p>
           <table class="data wide projects">
@@ -1551,16 +1629,15 @@
               </tr>
             </thead>
             <tbody>
-              <tr id="s3-3">
-                <td data-label="프로젝트"><span><a href="https://connected456.co.kr" target="_blank" rel="noopener">커넥티드456</a></span></td>
-                <td data-label="기간">2024.10 ~ 2025.08</td>
-                <td class="num" data-label="기여도">50%</td>
+              <tr id="s3-6">
+                <td data-label="프로젝트"><span>more</span></td>
+                <td data-label="기간">2026.07 ~ 2026.10</td>
+                <td class="num" data-label="기여도">57%</td>
                 <td data-label="내용">
                   <span>
-                    중장년 채용 플랫폼. 초기 세팅과 MVP를 맡았고, 동료 퇴사 후 대부분을
-                    혼자 개발해 안정화와 인수인계까지 마쳤습니다. PC와 모바일은 라우트를
-                    나눠 따로 렌더링하고, 중장년 사용자에 맞춰 기본 글자 크기를
-                      18px로 키웠습니다.
+                    모임·클래스 플랫폼. 채팅방 안에서 <b>1/N 정산, 일정 투표, 위치 공유</b>까지
+                    할 수 있는 실시간 채팅(WebSocket·STOMP)을 개발했습니다. 모임 소개를
+                    읽고 AI가 성향 질문을 만들어 매칭률을 보여 주는 기능도 만들었습니다.
                   </span>
                 </td>
               </tr>
@@ -1570,22 +1647,8 @@
                 <td class="num" data-label="기여도">35%</td>
                 <td data-label="내용">
                   <span>
-                    롯데중앙연구소 안전센터의 제품 안전 확인 서비스. 관리자 페이지 전반과
-                    사용자 화면 일부를 개발하고, 조회 조건을 URL에 저장해 새로고침이나
-                      공유 후에도 유지되게 했습니다. 서비스가 2024 스마트앱어워드
-                    생활안전분야 대상을 받았습니다.
-                  </span>
-                </td>
-              </tr>
-              <tr id="s3-6">
-                <td data-label="프로젝트"><span>more</span></td>
-                <td data-label="기간">2026.07 ~ 2026.10</td>
-                <td class="num" data-label="기여도">57%</td>
-                <td data-label="내용">
-                  <span>
-                    모임·클래스 플랫폼. 위치 공유, 1/N 정산, 일정 투표가 들어간 실시간
-                    채팅(WebSocket·STOMP)과 LLM 기반 모임 성향 질문, 매칭률을
-                    개발했습니다.
+                    롯데중앙연구소의 제품 안전 확인 서비스. 관리자 페이지 전반과 사용자
+                    화면 일부를 개발했습니다.
                   </span>
                 </td>
               </tr>
@@ -1651,23 +1714,6 @@
                 </div>
               </div>
               <figcaption>PUBG PLAYERS TOUR</figcaption>
-            </figure>
-            <figure>
-              <div
-                class="figph"
-                data-image="05-connected"
-                data-width="1920"
-                data-height="3933"
-                data-alt="커넥티드456 PC와 모바일 화면"
-              >
-                <span class="label">IMAGE 05</span>
-                <div class="desc">
-                  <b>PC·모바일 화면 비교</b><br />같은 메인을 PC와 모바일로
-                  나란히. 레이아웃이 아예 다르다는 점이 드러나야 합니다.
-                  <b>1400×800</b>
-                </div>
-              </div>
-              <figcaption>커넥티드456</figcaption>
             </figure>
             <figure>
               <div
