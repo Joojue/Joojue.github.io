@@ -608,6 +608,12 @@
       .shot-grid.tall {
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
+      .shot-grid.pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 560px;
+        margin: 4px auto 36px;
+      }
       .shot-grid figure {
         margin: 0;
         min-width: 0;
@@ -638,7 +644,8 @@
         .shot-grid {
           grid-template-columns: 1fr;
         }
-        .shot-grid.tall {
+        .shot-grid.tall,
+        .shot-grid.pair {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
@@ -913,6 +920,11 @@
         }
         .shot-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .shot-grid.pair {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          max-width: 340px;
+          break-inside: avoid;
         }
         .figph.has-img img {
           max-height: 280px;
@@ -1928,6 +1940,28 @@
                 정산을 시작한 순간의 환율을 고정합니다.
               </li>
             </ul>
+            <div class="shot-grid pair">
+              <figure>
+                <div
+                  class="figph"
+                  data-image="12-tonari"
+                  data-width="960"
+                  data-height="1600"
+                  data-alt="tonari 공연 상세의 예매 정보 화면"
+                ></div>
+                <figcaption>tonari 예매 정보</figcaption>
+              </figure>
+              <figure>
+                <div
+                  class="figph"
+                  data-image="13-allgo"
+                  data-width="960"
+                  data-height="1600"
+                  data-alt="allgo 여행 일정 화면, 예시 데이터"
+                ></div>
+                <figcaption>allgo 여행 일정 (예시 데이터)</figcaption>
+              </figure>
+            </div>
 
             <h4>템플릿</h4>
             <ul class="plain">
